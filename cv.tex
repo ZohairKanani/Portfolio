@@ -1,0 +1,119 @@
+\documentclass[10pt,a4paper]{article}
+
+% --- Packages for ATS Compatibility and One-Page Fit ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{xcolor}
+
+% --- Tightened Page Setup for One-Page Fit ---
+\geometry{left=0.5in, top=0.4in, right=0.5in, bottom=0.4in}
+\pagestyle{empty} 
+\raggedright      
+
+% --- Hyperlink Setup ---
+\hypersetup{    
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=black
+}
+
+% --- Compressed Section Formatting ---
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{6pt}{3pt}
+
+% --- Custom Commands for Headers ---
+\newcommand{\resumeHeader}[4]{
+    \noindent\textbf{#1} \hfill #2 \\
+    \textit{#3} \hfill #4 \\
+}
+
+\newcommand{\projectHeader}[1]{
+    \noindent\textbf{#1} \\
+}
+
+\begin{document}
+
+% --- Header ---
+\begin{center}
+    {\huge \textbf{Muhammad Zohair Kanani}} \\
+    \vspace{2pt}
+    {\normalsize \href{mailto:mzkanani@connect.ust.hk}{mzkanani@connect.ust.hk} $\bullet$ \href{tel: +85266824506}{+852-66824506} $\bullet$ \href{https://Github.com/ZohairKanani}{github.com/ZohairKanani} $\bullet$ \href{https://www.linkedin.com/in/muhammad-zohair-kanani-0015002a1/}{linkedin.com/Zohair}} \\
+    
+\end{center}
+
+
+
+% --- Work Experience ---
+\section{Work Experience}
+
+\resumeHeader{Oxbridge Economics}{NT, Hong Kong}{Software Engineer}{Jun 2026 -- Present}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Architectural Redesign \& Multi-Agent Engineering: Transitioned backend from a single-agent architecture to a parallel multi-agent system for complex financial econometric modeling, boosting execution speed by 3x through concurrency and optimal worker orchestration.
+    \item NLP \& RAG Pipeline Optimization: Redesigned retrieval-augmented generation (RAG) pipelines and integrated prompt caching, achieving up to 60\% token consumption reduction while maintaining high accuracy for financial document extraction and web scraping.
+    \item Real-Time Topic Modeling \& Front-End Dashboards: Replaced legacy LDA with a custom BERTopic model for accelerated fitting to extract market-trending narratives, rendering quantitative summaries, dynamic financial charts, and streaming AI responses using React, TypeScript, and Tailwind CSS.
+    
+\end{itemize}
+
+\resumeHeader{MobileVision.ai}{NT, Hong Kong}{Software Engineer}{Jun 2025 -- Aug 2025}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Optimized Large-scale Image/Video Generation models using PyTorch Lightning and DeepSpeed, achieving a 3.2x throughput increase across multi-node clusters via DistributedDataParallel (DDP).
+    \item Architected a high-concurrency task management system utilizing Redis, PostgreSQL, and WebSockets for real-time status updates; implemented MCP (Model Context Protocol) for efficient model orchestration.
+\end{itemize}
+
+\resumeHeader{Fantasktic.ai}{NT, Hong Kong}{AI Product Intern}{Jun 2024 -- Aug 2024}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Engineered a Retrieval-Augmented Generation (RAG) pipeline for educational data using LangChain and OpenAI API, improving factual accuracy of generated resources by 40\%.
+    \item Refined UX by designing high-fidelity Figma prototypes for the LLM-tutor interface and conducted user-centered design iterations to improve student engagement metrics.
+\end{itemize}
+
+% --- Projects ---
+\section{Projects}
+
+\resumeHeader{Undergraduate Research Opportunities Program (UROP)}{NT, Hong Kong}{Student Researcher - HKUST}{May 2024 -- Aug 2024}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Evaluated ResNet-50 and EfficientNet architectures for food image segmentation, achieving a 12\% improvement in accuracy through fine-tuning and custom data augmentation strategies.
+    \item Documented research on nutritional estimation pipelines for integration with automated 3D food printing systems.
+\end{itemize}
+
+\projectHeader{Software Systems \& Simulation Projects}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Developed a C++ market simulator implementing Mean Reversion and Trend Following strategies, utilizing polymorphism and inheritance while ensuring strict memory and pointer safety.
+    \item Architected a JavaFX Library System featuring role-based access, secure authentication, and transaction logging integrated with a MySQL backend and Singleton/Factory design patterns.
+\end{itemize}
+
+
+% --- Education ---
+\section{Education}
+
+\resumeHeader{The Hong Kong University of Science and Technology (HKUST)}{NT, Hong Kong}{BEng in Computer Science, Minor in Business \& Mathematics (Expected Graduation: May 2027)}{Aug 2023 -- Present}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Relevant Coursework: Software Engineering, Data Mining, Algorithms, Data Structures \& OOP, Applied Statistics, Structured Machine Learning, Intermediate Investments, Macroeconomics.
+    \item Awarded 100\% University Admission Scholarship for 4 years based on high school performance.
+\end{itemize}
+
+\resumeHeader{University of Helsinki}{Helsinki, Finland}{Exchange Program}{Jan 2026 -- Jun 2026}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item Relevant Coursework: Information Retrieval, Models of Computation, Data Science for IoT.
+\end{itemize}
+
+% --- Mentorship and Outreach ---
+\section{Mentorship \& Outreach}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item HKUST Varsity Squash \& Cricket: Representing university in inter-university tournaments; participating in weekly strategy sessions and strength conditioning.
+    \item Peer Companion: Supporting student mental well-being through 1-on-1 check-ins and organizing 5--6 wellness initiatives per semester.
+\end{itemize}
+
+% --- Additional Information ---
+\section{Skills \& Additional}
+\begin{itemize}[noitemsep, topsep=1pt]
+    \item \textbf{Languages:} Python, C++, Java, SQL, R, TypeScript, HTML/CSS.
+    \item \textbf{AI/ML \& Data:} PyTorch, DeepSpeed, LangChain, BERTopic, ChromaDB, Pandas, NumPy.
+    \item \textbf{Full-Stack \& Cloud:} React, Tailwind CSS, Flask, WebSockets, PostgreSQL, Redis, Docker, Git, Linux.
+    \item \textbf{Languages \& Certifications:} English (Fluent), Urdu/Hindi (Native) $\bullet$ Supervised Machine Learning.
+\end{itemize}
+
+\end{document}

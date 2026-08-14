@@ -1,576 +1,271 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Personal Webpage</title>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script> 
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #1a1a1a 0%, #8B0000 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .section {
-            background: rgba(255, 255, 255, 0.95);
-            margin: 30px 0;
-            padding: 50px 40px;
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-        }
-
-        .hero-section {
-            text-align: center;
-            background: linear-gradient(135deg, #1a1a1a 0%, #8B0000 100%);
-            color: white;
-            margin-top: 0;
-            padding: 80px 40px;
-        }
-
-        .hero-section h1 {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-section .subtitle {
-            font-size: 1.3rem;
-            font-weight: 300;
-            margin-bottom: 30px;
-            opacity: 0.9;
-        }
-
-        .hero-section .description {
-            font-size: 1.1rem;
-            max-width: 600px;
-            margin: 0 auto;
-            opacity: 0.8;
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 600;
-            margin-bottom: 30px;
-            text-align: center;
-            color: #2d3748;
-            position: relative;
-        }
-
-        .section-title::after {
-            content: '';
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(135deg, #1a1a1a 0%, #8B0000 100%);
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-radius: 2px;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 2fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .profile-image {
-            text-align: center;
-        }
-
-        .profile-image img {
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 8px solid #8B0000;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .about-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #4a5568;
-        }
-
-        .experience-item {
-            border-left: 4px solid #8B0000;
-            padding-left: 30px;
-            margin-bottom: 40px;
-            position: relative;
-        }
-
-        .experience-item::before {
-            content: '';
-            width: 16px;
-            height: 16px;
-            background: #8B0000;
-            border-radius: 50%;
-            position: absolute;
-            left: -10px;
-            top: 0;
-        }
-
-        .experience-title {
-            font-size: 1.4rem;
-            font-weight: 600;
-            color: #2d3748;
-            margin-bottom: 10px;
-        }
-
-        .experience-company {
-            font-size: 1.1rem;
-            color: #8B0000;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-
-        .experience-date {
-            font-size: 0.9rem;
-            color: #718096;
-            margin-bottom: 15px;
-        }
-
-        .experience-description {
-            color: #4a5568;
-            line-height: 1.7;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .skill-category {
-            background: #f7fafc;
-            padding: 30px;
-            border-radius: 15px;
-            border: 2px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .skill-category:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-            border-color: #8B0000;
-        }
-
-        .skill-category h3 {
-            font-size: 1.3rem;
-            color: #2d3748;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .skill-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            padding: 10px;
-            background: white;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .skill-item:hover {
-            background: #8B0000;
-            color: white;
-            transform: translateX(5px);
-        }
-
-        .skill-icon {
-            font-size: 1.2rem;
-            margin-right: 15px;
-            color: #8B0000;
-            transition: color 0.3s ease;
-        }
-
-        .skill-item:hover .skill-icon {
-            color: white;
-        }
-
-        .hobbies-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-        }
-
-        .hobby-card {
-            background: linear-gradient(135deg, #1a1a1a 0%, #8B0000 100%);
-            color: rgb(255, 255, 255);
-            padding: 40px 30px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .hobby-card:hover {
-            transform: translateY(-10px) scale(1.05);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
-        }
-
-        .hobby-icon {
-            font-size: 3rem;
-            color: rgb(255, 255, 255);
-            margin-bottom: 20px;
-            display: block;
-        }
-
-        .hobby-title {
-            font-size: 1.3rem;
-            color: rgb(255, 255, 255);
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .hobby-description {
-            font-size: 0.95rem;
-            color: rgb(255, 255, 255);
-            opacity: 0.9;
-            line-height: 1.6;
-        }
-
-        .contact-info {
-            text-align: center;
-            padding: 40px 0;
-        }
-
-        .contact-item {
-            display: inline-block;
-            margin: 0 20px;
-            padding: 15px 25px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50px;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .contact-item:hover {
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateY(-3px);
-        }
-
-        .contact-item i {
-            margin-right: 10px;
-        }
-
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 2.5rem;
-            }
-            
-            .about-content {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-            
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .hobbies-grid {
-                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            }
-            
-            .section {
-                padding: 30px 20px;
-            }
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Muhammad Zohair Kanani, Computer Science student at HKUST." />
+  <title>Muhammad Zohair Kanani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-    <div id="root"></div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" class="brand" aria-label="Zohair home">
+        <span class="brand-script">Zohair</span>
+      </a>
 
-    <script type="text/babel">
-        const { useState, useEffect } = React;
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </button>
 
-        const HeroSection = () => {
-            return (
-                <section className="hero-section">
-                    <div className="container">
-                        <h1>Muhammad Zohair Kanani</h1>
-                        <p className="subtitle">Aspiring Data Scientist</p>
-                        <p className="description">
-                            As a rising junior in Computer Science at HKUST, I've spent two years honing my data science toolkit 
-                            through research and full-stack projects. I'm driven to embrace fresh challenges that deepen my expertise 
-                            and deliver measurable results.
-                        </p>
-                    </div>
-                </section>
-            );
-        };
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" data-nav>Home</a></li>
+        <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#my-life" data-nav>My Life</a></li>
+        <li><a href="#contact" data-nav>Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-        const AboutSection = () => {
-            return (
-                <section className="section fade-in">
-                    <div className="container">
-                        <h2 className="section-title">About Me</h2>
-                        <div className="about-content">
-                            <div className="profile-image">
-                                <img 
-                                    src="./images/profilepic.jpg" 
-                                    alt="Muhammad Zohair Kanani"
-                                    onError={(e) => {
-                                        e.target.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjUwIiBoZWlnaHQ9IjI1MCIgdmlld0JveD0iMCAwIDI1MCAyNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyNTAiIGhlaWdodD0iMjUwIiBmaWxsPSIjRjNGNEY2Ii8+CjxjaXJjbGUgY3g9IjEyNSIgY3k9IjEwMCIgcj0iMzAiIGZpbGw9IiM2NzdFRUEiLz4KPHBhdGggZD0iTTYwIDE4MEMxNDAgMTgwIDE0MCAxODAgMTkwIDE4MEwxOTAgMjEwTDYwIDIxMEw2MCAxODBaIiBmaWxsPSIjNjc3RUVBIi8+Cjx0ZXh0IHg9IjEyNSIgeT0iMjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjNUE2NTc5IiBmb250LXNpemU9IjE0Ij5Qcm9maWxlIFBpY3R1cmU8L3RleHQ+Cjwvc3ZnPgo=';
-                                    }}
-                                />
-                            </div>
-                            <div className="about-text">
-                                <p>
-                                    I am a Computer Science student at The Hong Kong University of Science and Technology (HKUST) 
-                                    with a minor in Business and Mathematics. Currently pursuing my Bachelor of Engineering degree, 
-                                    I have been awarded a 100% University Admission Scholarship for 4 years based on my academic performance.
-                                </p>
-                                <br />
-                                <p>
-                                    My academic journey includes relevant coursework in Linear Algebra, Multivariable Calculus, 
-                                    Discrete Math, Design and Analysis of Algorithms, Data Structures and OOP, and Applied Statistics. 
-                                    I graduated as Valedictorian from Beaconhouse College Programme with 4A*1A in Further Mathematics, 
-                                    Mathematics, Chemistry, Psychology, and Physics.
-                                </p>
-                                <br />
-                                <p>
-                                    I am fluent in English and Urdu/Hindi, with basic proficiency in Chinese (HSK 1 level). 
-                                    Feel free to reach out if you'd like to connect or collaborate on data science projects!
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            );
-        };
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="avatar-wrap">
+          <img src="./images/profile/zohair.jpg" alt="Muhammad Zohair Kanani" />
+        </div>
 
-        const ExperienceSection = () => {
-            const experiences = [
-                {
-                    title: "Data Scientist",
-                    company: "MobileVision.ai",
-                    date: "Jun 2025 - Present",
-                    description: "Finetuned image/video generation models on custom datasets provided by users. Enhanced model scalability for distributed computing using multi-GPU and multi-node configuration. Integrated model deployment with GPUaaS, allowing for real-time submission and results."
-                },
-                {
-                    title: "Product Design Intern",
-                    company: "Fantasktic.ai",
-                    date: "Jun 2024 - Aug 2024",
-                    description: "Processed curriculum data to produce customized learning resources for high school students. Designed Figma-based UI for students to explore AI solutions on the web platform."
-                },
-                {
-                    title: "Student Helper - UROP",
-                    company: "HKUST",
-                    date: "May 2024 - Aug 2024",
-                    description: "Explored food classification and image segmentation model development for nutritional estimation. Developed custom CNN architectures alongside ResNet variants and benchmarked their classification accuracy on food images for integration into a personalized food recommendation system."
-                }
-            ];
+        <h1 class="hero-title">
+          I build with data<br />
+          and learn <span class="gradient">in public.</span>
+        </h1>
 
-            return (
-                <section className="section fade-in">
-                    <div className="container">
-                        <h2 className="section-title">Work Experience</h2>
-                        {experiences.map((exp, index) => (
-                            <div key={index} className="experience-item">
-                                <h3 className="experience-title">{exp.title}</h3>
-                                <p className="experience-company">{exp.company}</p>
-                                <p className="experience-date">{exp.date}</p>
-                                <p className="experience-description">{exp.description}</p>
-                            </div>
-                        ))}
-                    </div>
-                </section>
-            );
-        };
+        <p class="hero-lead">
+          Computer Science student at HKUST with a minor in Business and Mathematics.
+          I work on full-stack projects, applied machine learning, and research, and I'm
+          always up for a challenge that pushes me to get better.
+        </p>
 
-        const SkillsSection = () => {
-            const skills = {
-                "Programming Languages": [
-                    { name: "Python", icon: "fab fa-python" },
-                    { name: "C++", icon: "fas fa-code" },
-                    { name: "R", icon: "fas fa-chart-line" },
-                    { name: "JavaScript", icon: "fab fa-js" }
-                ],
-                "Frameworks & Tools": [
-                    { name: "Flask", icon: "fas fa-flask" },
-                    { name: "React", icon: "fab fa-react" },
-                    { name: "Docker", icon: "fab fa-docker" },
-                    { name: "MinIO", icon: "fas fa-server" },
-                    { name: "Ray", icon: "fas fa-microchip" },
-                    { name: "WebSocket", icon: "fas fa-plug" }
-                ],
-                "Data & Design": [
-                    { name: "MySQL", icon: "fas fa-database" },
-                    { name: "Figma", icon: "fas fa-palette" },
-                    { name: "Machine Learning", icon: "fas fa-brain" },
-                    { name: "Data Science", icon: "fas fa-chart-bar" }
-                ]
-            };
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contact">Get In Touch</a>
+          <a class="btn btn-ghost" href="./docs/CV.pdf" download="Muhammad_Zohair_Kanani_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
+        </div>
 
-            return (
-                <section className="section fade-in">
-                    <div className="container">
-                        <h2 className="section-title">Skills</h2>
-                        <div className="skills-grid">
-                            {Object.entries(skills).map(([category, skillList]) => (
-                                <div key={category} className="skill-category">
-                                    <h3>{category}</h3>
-                                    {skillList.map((skill, index) => (
-                                        <div key={index} className="skill-item">
-                                            <i className={`skill-icon ${skill.icon}`}></i>
-                                            <span>{skill.name}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            );
-        };
+        <aside class="live-panel" aria-live="polite">
+          <div class="live-label">Right now · Hong Kong</div>
+          <div class="live-main">
+            <div class="live-place">Clear Water Bay · HKT</div>
+            <div class="live-weather" id="live-weather">Fetching local conditions…</div>
+          </div>
+          <div class="live-clock" id="live-clock">--:--</div>
+          <div class="live-meta" id="live-meta">Live clock and local weather</div>
+        </aside>
 
-        const HobbiesSection = () => {
-            const hobbies = [
-                {
-                    title: "Squash",
-                    icon: "fas fa-table-tennis",
-                    description: "Click here to view my squash journey and achievements!"
-                },
-                {
-                    title: "Cricket",
-                    icon: "fas fa-baseball-ball",
-                    description: "Click here to see my cricket highlights and memorable moments!"
-                },
-                {
-                    title: "Hiking",
-                    icon: "fas fa-hiking",
-                    description: "Click here to explore my hiking adventures and favorite trails!"
-                },
-                {
-                    title: "Cycling",
-                    icon: "fas fa-bicycle",
-                    description: "Click here to join me on my cycling expeditions and routes!"
-                },
-                {
-                    title: "Cooking",
-                    icon: "fas fa-utensils",
-                    description: "Click here to explore my culinary adventures and favorite recipes!"
-                }
-            ];
+        <div class="skills-strip">
+          <h2>EXPERIENCE WITH</h2>
+          <ul class="skills-row">
+            <li class="skill-chip"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></li>
+            <li class="skill-chip"><i class="fas fa-brain" aria-hidden="true"></i><span>ML</span></li>
+            <li class="skill-chip"><i class="fab fa-react" aria-hidden="true"></i><span>React</span></li>
+            <li class="skill-chip"><i class="fab fa-js" aria-hidden="true"></i><span>JS</span></li>
+            <li class="skill-chip"><i class="fab fa-docker" aria-hidden="true"></i><span>Docker</span></li>
+            <li class="skill-chip"><i class="fas fa-database" aria-hidden="true"></i><span>SQL</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-            return (
-                <section className="section fade-in">
-                    <div className="container">
-                        <h2 className="section-title">Hobbies & Interests</h2>
-                        <div className="hobbies-grid">
-                            {hobbies.map((hobby, index) => (
-                                <a key={index} href={`pages/${hobby.title.toLowerCase()}.html`} className="hobby-card" style={{textDecoration: 'none', color: 'inherit'}}>
-                                    <i className={`hobby-icon ${hobby.icon}`}></i>
-                                    <h3 className="hobby-title">{hobby.title}</h3>
-                                    <p className="hobby-description">{hobby.description}</p>
-                                </a>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            );
-        };
+    <section class="section" id="experience">
+      <div class="container-narrow">
+        <h2 class="section-title blue reveal">Experience</h2>
+        <div class="experience-list">
+          <article class="exp-item reveal">
+            <div class="exp-badge ox" aria-hidden="true">OE</div>
+            <div>
+              <h3 class="exp-title">
+                Software Engineer at
+                <a class="exp-link" href="https://www.oxbridge-econ.com/" target="_blank" rel="noopener noreferrer">Oxbridge Economics</a>
+              </h3>
+              <p class="exp-company">NT, Hong Kong · multi-agent systems and financial NLP</p>
+            </div>
+            <div class="exp-date">Jun 2026 - Present</div>
+            <p class="exp-body">
+              Moved the backend from a single-agent setup to a parallel multi-agent system for
+              financial econometric modeling, about 3x faster through concurrency. Redesigned RAG
+              pipelines with prompt caching (up to 60% fewer tokens), replaced LDA with a custom
+              BERTopic model for market narratives, and built React dashboards for charts and
+              streaming AI responses.
+            </p>
+          </article>
 
-        const ContactSection = () => {
-            return (
-                <section className="hero-section">
-                    <div className="container">
-                        <h2 style={{marginBottom: '40px'}}>Let's Connect!</h2>
-                        <div className="contact-info">
-                            <a href="mailto:mzkanani@connect.ust.hk" className="contact-item">
-                                <i className="fas fa-envelope"></i>
-                                Email Me
-                            </a>
-                            <a href="https://www.linkedin.com/in/muhammad-zohair-kanani-0015002a1/" className="contact-item" target="_blank" rel="noopener noreferrer">
-                                <i className="fab fa-linkedin"></i>
-                                LinkedIn
-                            </a>
-                            <a href="https://github.com/ZohairKanani" className="contact-item" target="_blank" rel="noopener noreferrer">
-                                <i className="fab fa-github"></i>
-                                GitHub
-                            </a>
-                            <a href="tel:+852-66824506" className="contact-item">
-                                <i className="fas fa-phone"></i>
-                                Call Me
-                            </a>
-                        </div>
-                    </div>
-                </section>
-            );
-        };
+          <article class="exp-item reveal">
+            <div class="exp-badge mv" aria-hidden="true">MV</div>
+            <div>
+              <h3 class="exp-title">Software Engineer at MobileVision.ai</h3>
+              <p class="exp-company">NT, Hong Kong · image and video generation</p>
+            </div>
+            <div class="exp-date">Jun 2025 - Aug 2025</div>
+            <p class="exp-body">
+              Optimized large-scale image and video generation models with PyTorch Lightning and
+              DeepSpeed, hitting a 3.2x throughput gain across multi-node clusters via DDP. Built a
+              high-concurrency task system with Redis, PostgreSQL, and WebSockets, and used MCP for
+              model orchestration.
+            </p>
+          </article>
 
-        const App = () => {
-            useEffect(() => {
-                const observerOptions = {
-                    threshold: 0.1,
-                    rootMargin: '0px 0px -50px 0px'
-                };
+          <article class="exp-item reveal">
+            <div class="exp-badge ft" aria-hidden="true">FT</div>
+            <div>
+              <h3 class="exp-title">
+                AI Product Intern at
+                <a class="exp-link" href="https://fantasktic.ai" target="_blank" rel="noopener noreferrer">Fantasktic.ai</a>
+              </h3>
+              <p class="exp-company">NT, Hong Kong · EdTech and LLM tutoring</p>
+            </div>
+            <div class="exp-date">Jun 2024 - Aug 2024</div>
+            <p class="exp-body">
+              Built a RAG pipeline for educational data with LangChain and the OpenAI API, improving
+              factual accuracy of generated resources by about 40%. Designed high-fidelity Figma
+              prototypes for the LLM tutor interface and iterated on UX with student feedback.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visible');
-                        }
-                    });
-                }, observerOptions);
+    <section class="section" id="my-life">
+      <div class="container-narrow">
+        <h2 class="section-title orange reveal">My Life</h2>
+        <p class="section-intro reveal">
+          Outside class and work: courts, trails, kitchens, and whatever else gets me outdoors.
+        </p>
+        <div class="life-grid">
+          <article class="life-card reveal" data-carousel>
+            <div class="life-slides">
+              <img class="life-slide is-active" src="./images/hobbies/squash.jpg" alt="HKUST Squash Team at University of Macao" />
+            </div>
+            <div class="life-veil" aria-hidden="true"></div>
+            <div class="life-overlay">
+              <h3 class="life-card-title">Squash</h3>
+              <p class="life-card-desc">
+                Started playing after arriving at HKUST, practiced my way onto the university team,
+                and stuck with it since. Photo from our tournament against University of Macao.
+              </p>
+            </div>
+          </article>
 
-                const fadeElements = document.querySelectorAll('.fade-in');
-                fadeElements.forEach(el => observer.observe(el));
+          <article class="life-card reveal" data-carousel>
+            <div class="life-slides">
+              <img class="life-slide is-active" src="./images/hobbies/cricket.jpg" alt="HKUST Cricket Team champions 2023-2024" />
+            </div>
+            <div class="life-veil" aria-hidden="true"></div>
+            <div class="life-overlay">
+              <h3 class="life-card-title">Cricket</h3>
+              <p class="life-card-desc">
+                Grew up with cricket in Pakistan and still play for HKUST. We won the Inter-University
+                League in the 2023-2024 season.
+              </p>
+            </div>
+          </article>
 
-                return () => observer.disconnect();
-            }, []);
+          <article class="life-card reveal" data-carousel>
+            <div class="life-slides">
+              <img class="life-slide is-active" src="./images/hobbies/hike1.jpg" alt="Hiking on Peng Chau Island" />
+              <img class="life-slide" src="./images/hobbies/hike2.jpg" alt="Waterfall along Little Hawaii Trail" />
+            </div>
+            <button class="life-nav life-nav-prev" type="button" aria-label="Previous photo">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="life-nav life-nav-next" type="button" aria-label="Next photo">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="life-dots" aria-hidden="true"></div>
+            <div class="life-veil" aria-hidden="true"></div>
+            <div class="life-overlay">
+              <h3 class="life-card-title">Hiking</h3>
+              <p class="life-card-desc">
+                Hong Kong's trails are why I get outside: mountains, coastline, and waterfalls at the
+                end of a climb. Peng Chau and Little Hawaii Trail are two favorites.
+              </p>
+            </div>
+          </article>
 
-            return (
-                <div>
-                    <HeroSection />
-                    <AboutSection />
-                    <ExperienceSection />
-                    <SkillsSection />
-                    <HobbiesSection />
-                    <ContactSection />
-                </div>
-            );
-        };
+          <article class="life-card reveal" data-carousel>
+            <div class="life-slides">
+              <img class="life-slide is-active" src="./images/hobbies/cycling.jpg" alt="Cycling near Sha Tin" />
+            </div>
+            <div class="life-veil" aria-hidden="true"></div>
+            <div class="life-overlay">
+              <h3 class="life-card-title">Cycling</h3>
+              <p class="life-card-desc">
+                Picked up after moving to Hong Kong. Bike rentals make it easy to explore routes like
+                Sha Tin to Tai Po with friends.
+              </p>
+            </div>
+          </article>
 
-        ReactDOM.render(<App />, document.getElementById('root'));
-    </script>
+          <article class="life-card reveal" data-carousel>
+            <div class="life-slides">
+              <img class="life-slide is-active" src="./images/hobbies/food1.jpg" alt="Stuffed flatbread with meat filling" />
+              <img class="life-slide" src="./images/hobbies/food2.jpg" alt="Creamy pasta with meat and vegetables" />
+              <img class="life-slide" src="./images/hobbies/food3.jpg" alt="Grilled cheese sandwiches with tomatoes" />
+            </div>
+            <button class="life-nav life-nav-prev" type="button" aria-label="Previous photo">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
+            <button class="life-nav life-nav-next" type="button" aria-label="Next photo">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
+            <div class="life-dots" aria-hidden="true"></div>
+            <div class="life-veil" aria-hidden="true"></div>
+            <div class="life-overlay">
+              <h3 class="life-card-title">Cooking</h3>
+              <p class="life-card-desc">
+                Started cooking at HKUST for better meal options and stuck with it. Weekends with
+                friends in the kitchen are half the fun, mess-ups included.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="container-narrow">
+      <h2 class="contact-title">Contact</h2>
+      <p class="contact-copy">
+        CS student at HKUST. Happy to chat about machine learning, product work, research,
+        or anything you're building.
+      </p>
+      <a class="contact-email" href="mailto:mzkanani@connect.ust.hk">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        mzkanani@connect.ust.hk
+      </a>
+      <ul class="socials">
+        <li>
+          <a href="https://www.linkedin.com/in/muhammad-zohair-kanani-0015002a1/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/ZohairKanani" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+85266824506" aria-label="Phone">
+            <i class="fas fa-phone"></i>
+          </a>
+        </li>
+      </ul>
+      <p class="copyright">© <span id="year"></span> Muhammad Zohair Kanani</p>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
 </body>
 </html>
