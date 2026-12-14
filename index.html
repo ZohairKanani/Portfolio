@@ -3,11 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Muhammad Zohair Kanani, Computer Science student at HKUST." />
+  <meta name="description" content="Muhammad Zohair Kanani: Computer Science student at HKUST working on multi-agent systems, RAG, and Bayesian modeling." />
+  <meta property="og:title" content="Muhammad Zohair Kanani" />
+  <meta property="og:description" content="CS at HKUST. Multi-agent systems, RAG, and Bayesian modeling. See live projects and ask my résumé anything." />
+  <meta property="og:image" content="./images/profile/zohair.jpg" />
+  <meta name="theme-color" content="#161513" />
   <title>Muhammad Zohair Kanani</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8660'/%3E%3Cstop offset='1' stop-color='%239a33ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-style='italic' text-anchor='middle' fill='white'%3EZ%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@300;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -23,8 +28,10 @@
       </button>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" data-nav>Home</a></li>
         <li><a href="#experience" data-nav>Experience</a></li>
+        <li><a href="#projects" data-nav>Projects</a></li>
+        <li><a href="#research" data-nav>Research</a></li>
+        <li><a href="#ask" data-nav>Ask Me</a></li>
         <li><a href="#my-life" data-nav>My Life</a></li>
         <li><a href="#contact" data-nav>Contact</a></li>
       </ul>
@@ -44,13 +51,24 @@
         </h1>
 
         <p class="hero-lead">
-          Computer Science student at HKUST with a minor in Business and Mathematics.
-          I work on full-stack projects, applied machine learning, and research, and I'm
-          always up for a challenge that pushes me to get better.
+          Computer Science student at HKUST with a minor in Business and Mathematics. I build
+          multi-agent systems, retrieval pipelines, and Bayesian models, and I ship the web apps
+          that put them in front of people.
         </p>
 
+        <ul class="edu-row" aria-label="Education">
+          <li class="edu-chip">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+            <span><strong>HKUST</strong> · BEng Computer Science · 2023–2027</span>
+          </li>
+          <li class="edu-chip">
+            <i class="fas fa-plane" aria-hidden="true"></i>
+            <span><strong>University of Helsinki</strong> · Exchange · Spring 2026</span>
+          </li>
+        </ul>
+
         <div class="cta-row">
-          <a class="btn btn-primary" href="#contact">Get In Touch</a>
+          <a class="btn btn-primary" href="#ask">Ask my résumé</a>
           <a class="btn btn-ghost" href="./docs/CV.pdf" download="Muhammad_Zohair_Kanani_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
         </div>
 
@@ -68,11 +86,12 @@
           <h2>EXPERIENCE WITH</h2>
           <ul class="skills-row">
             <li class="skill-chip"><i class="fab fa-python" aria-hidden="true"></i><span>Python</span></li>
-            <li class="skill-chip"><i class="fas fa-brain" aria-hidden="true"></i><span>ML</span></li>
-            <li class="skill-chip"><i class="fab fa-react" aria-hidden="true"></i><span>React</span></li>
-            <li class="skill-chip"><i class="fab fa-js" aria-hidden="true"></i><span>JS</span></li>
+            <li class="skill-chip"><i class="fas fa-fire-flame-curved" aria-hidden="true"></i><span>PyTorch</span></li>
+            <li class="skill-chip"><i class="fas fa-diagram-project" aria-hidden="true"></i><span>RAG / Agents</span></li>
+            <li class="skill-chip"><i class="fab fa-react" aria-hidden="true"></i><span>React / Next.js</span></li>
+            <li class="skill-chip"><i class="fab fa-aws" aria-hidden="true"></i><span>AWS</span></li>
             <li class="skill-chip"><i class="fab fa-docker" aria-hidden="true"></i><span>Docker</span></li>
-            <li class="skill-chip"><i class="fas fa-database" aria-hidden="true"></i><span>SQL</span></li>
+            <li class="skill-chip"><i class="fas fa-database" aria-hidden="true"></i><span>PostgreSQL</span></li>
           </ul>
         </div>
       </div>
@@ -86,34 +105,31 @@
             <div class="exp-badge ox" aria-hidden="true">OE</div>
             <div>
               <h3 class="exp-title">
-                Software Engineer at
+                Data Science Intern at
                 <a class="exp-link" href="https://www.oxbridge-econ.com/" target="_blank" rel="noopener noreferrer">Oxbridge Economics</a>
               </h3>
-              <p class="exp-company">NT, Hong Kong · multi-agent systems and financial NLP</p>
+              <p class="exp-company">HKUST CSE Co-op Programme · multi-agent systems and financial NLP</p>
             </div>
             <div class="exp-date">Jun 2026 - Present</div>
-            <p class="exp-body">
-              Moved the backend from a single-agent setup to a parallel multi-agent system for
-              financial econometric modeling, about 3x faster through concurrency. Redesigned RAG
-              pipelines with prompt caching (up to 60% fewer tokens), replaced LDA with a custom
-              BERTopic model for market narratives, and built React dashboards for charts and
-              streaming AI responses.
-            </p>
+            <ul class="exp-body exp-points">
+              <li>Built a multi-agent system in Python that automates data modeling, code execution, and visualization in isolated sandboxes, making econometric analysis <strong>3x faster</strong>.</li>
+              <li>Added prompt caching to an agentic RAG pipeline for financial entity extraction across US and Chinese articles, cutting LLM token use by <strong>up to 70%</strong>.</li>
+              <li>Replaced LDA with a custom BERTopic model for the market intelligence dashboard (<strong>+30%</strong> sentiment scores), surfaced through React, TypeScript, and REST APIs.</li>
+              <li>WeevilTrak: a LightGBM pipeline with Ridge calibration for pest prediction. It cut mean forecast error by <strong>19%</strong> (11.7 to 9.4 days) and raised 3-day-accurate predictions from 27% to 38%.</li>
+            </ul>
           </article>
 
           <article class="exp-item reveal">
             <div class="exp-badge mv" aria-hidden="true">MV</div>
             <div>
-              <h3 class="exp-title">Software Engineer at MobileVision.ai</h3>
-              <p class="exp-company">NT, Hong Kong · image and video generation</p>
+              <h3 class="exp-title">Data Science Intern at MobileVision.ai</h3>
+              <p class="exp-company">NT, Hong Kong · vision models and GPU infrastructure</p>
             </div>
             <div class="exp-date">Jun 2025 - Aug 2025</div>
-            <p class="exp-body">
-              Optimized large-scale image and video generation models with PyTorch Lightning and
-              DeepSpeed, hitting a 3.2x throughput gain across multi-node clusters via DDP. Built a
-              high-concurrency task system with Redis, PostgreSQL, and WebSockets, and used MCP for
-              model orchestration.
-            </p>
+            <ul class="exp-body exp-points">
+              <li>Optimized quantitative vision models with PyTorch Lightning, DeepSpeed, and DDP across multi-node Linux clusters, raising throughput <strong>3.2x</strong>.</li>
+              <li>Built a real-time streaming MVP for a GPU-as-a-Service platform with Redis, PostgreSQL, and WebSockets, and containerized models from several teams for direct inference.</li>
+            </ul>
           </article>
 
           <article class="exp-item reveal">
@@ -126,12 +142,201 @@
               <p class="exp-company">NT, Hong Kong · EdTech and LLM tutoring</p>
             </div>
             <div class="exp-date">Jun 2024 - Aug 2024</div>
-            <p class="exp-body">
-              Built a RAG pipeline for educational data with LangChain and the OpenAI API, improving
-              factual accuracy of generated resources by about 40%. Designed high-fidelity Figma
-              prototypes for the LLM tutor interface and iterated on UX with student feedback.
-            </p>
+            <ul class="exp-body exp-points">
+              <li>Designed RAG pipelines with LangChain, ChromaDB vector search, and custom metadata filtering, improving factual accuracy of outputs by <strong>40%</strong>.</li>
+              <li>Built high-fidelity Figma prototypes for interactive LLM tools and ran iterative reviews with business stakeholders.</li>
+            </ul>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section-title green reveal">Live Projects</h2>
+        <p class="section-intro reveal">
+          These are the real production sites, not screenshots. Click a window to use it, or pop it
+          out into a floating window and keep it open while you scroll.
+        </p>
+
+        <div class="projects-list">
+          <article class="project reveal">
+            <div class="browser-slot">
+              <div class="browser" data-browser>
+                <div class="browser-bar">
+                  <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <div class="browser-url"><i class="fas fa-lock" aria-hidden="true"></i><span>finfast.ai</span></div>
+                  <div class="browser-actions">
+                    <button type="button" class="browser-btn" data-action="reload" aria-label="Reload FinFAST"><i class="fas fa-rotate-right" aria-hidden="true"></i></button>
+                    <button type="button" class="browser-btn" data-action="pip" aria-label="Pop FinFAST out into a floating window"><i class="fas fa-window-restore" aria-hidden="true"></i></button>
+                    <a class="browser-btn" href="https://www.finfast.ai/" target="_blank" rel="noopener noreferrer" aria-label="Open FinFAST in a new tab"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+                <div class="browser-viewport">
+                  <iframe
+                    title="FinFAST live site"
+                    data-src="https://www.finfast.ai/"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  ></iframe>
+                  <div class="browser-status"><span class="spinner" aria-hidden="true"></span>Loading live site…</div>
+                  <button type="button" class="browser-shield"><span><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click to interact</span></button>
+                  <div class="pip-resize" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="browser-placeholder">
+                <i class="fas fa-clone" aria-hidden="true"></i>
+                <p>FinFAST is open in a floating window.</p>
+                <button type="button" class="btn-mini" data-action="dock">Bring it back</button>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-kicker">Oxbridge Economics · 2026</p>
+              <h3 class="project-title">FinFAST</h3>
+              <p class="project-desc">
+                Macroeconomic data charts, document search, and AI analysis for China and US markets:
+                inflation, trade, property, and monetary indicators.
+              </p>
+              <ul class="project-points">
+                <li>Multi-agent econometric analysis with sandboxed code execution (3x faster)</li>
+                <li>Agentic RAG with prompt caching (up to 70% fewer tokens)</li>
+                <li>BERTopic market-narrative dashboard in React + TypeScript</li>
+              </ul>
+              <ul class="tags">
+                <li>Next.js</li><li>TypeScript</li><li>Python</li><li>Multi-agent</li><li>RAG</li><li>BERTopic</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="project project-flip reveal">
+            <div class="browser-slot">
+              <div class="browser" data-browser>
+                <div class="browser-bar">
+                  <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <div class="browser-url"><i class="fas fa-lock" aria-hidden="true"></i><span>ntep · amplifyapp.com</span></div>
+                  <div class="browser-actions">
+                    <button type="button" class="browser-btn" data-action="reload" aria-label="Reload NTEP"><i class="fas fa-rotate-right" aria-hidden="true"></i></button>
+                    <button type="button" class="browser-btn" data-action="pip" aria-label="Pop NTEP out into a floating window"><i class="fas fa-window-restore" aria-hidden="true"></i></button>
+                    <a class="browser-btn" href="https://main.d36tg9vg1kn9ha.amplifyapp.com/" target="_blank" rel="noopener noreferrer" aria-label="Open NTEP in a new tab"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                  </div>
+                </div>
+                <div class="browser-viewport">
+                  <iframe
+                    title="NTEP live site"
+                    data-src="https://main.d36tg9vg1kn9ha.amplifyapp.com/"
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                  ></iframe>
+                  <div class="browser-status"><span class="spinner" aria-hidden="true"></span>Loading live site…</div>
+                  <button type="button" class="browser-shield"><span><i class="fas fa-hand-pointer" aria-hidden="true"></i> Click to interact</span></button>
+                  <div class="pip-resize" aria-hidden="true"></div>
+                </div>
+              </div>
+              <div class="browser-placeholder">
+                <i class="fas fa-clone" aria-hidden="true"></i>
+                <p>NTEP is open in a floating window.</p>
+                <button type="button" class="btn-mini" data-action="dock">Bring it back</button>
+              </div>
+            </div>
+            <div class="project-info">
+              <p class="project-kicker">National Turfgrass Evaluation Program · 2026</p>
+              <h3 class="project-title">NTEP</h3>
+              <p class="project-desc">
+                The public site and ratings portal for the US National Turfgrass Evaluation Program,
+                with trial data by state, news, and the operations portal raters use in the field.
+              </p>
+              <ul class="project-points">
+                <li>Rating portal with location-scoped role-based access</li>
+                <li>Photo-calibration sets to link raters across locations</li>
+                <li>Feeds a hierarchical Bayesian model of rater and location effects</li>
+              </ul>
+              <ul class="tags">
+                <li>Next.js</li><li>Strapi</li><li>PostgreSQL</li><li>AWS Amplify</li><li>PyMC</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="research">
+      <div class="container-narrow">
+        <h2 class="section-title orange reveal">Research &amp; Teaching</h2>
+        <div class="experience-list">
+          <article class="exp-item reveal">
+            <div class="exp-badge nt" aria-hidden="true">NT</div>
+            <div>
+              <h3 class="exp-title">National Turfgrass Evaluation Program</h3>
+              <p class="exp-company">Supervisor: Prof. Yuanshuo Qu · Advisor: Prof. Sehi Lyi</p>
+            </div>
+            <div class="exp-date">Jun 2026 - Present</div>
+            <ul class="exp-body exp-points">
+              <li>Showed why rater severity and location quality are confounded across trial sites, and designed a shared-photo linking framework to separate them.</li>
+              <li>Specified an identifiable hierarchical Bayesian model with rater, photo-versus-field, location, and genotype-by-environment effects.</li>
+              <li>Co-wrote, with Prof. Qu, the project narrative for a multi-institution USDA NIFA DSFAS grant (FY27) with Oregon State and U-Spatial.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-badge ur" aria-hidden="true">UR</div>
+            <div>
+              <h3 class="exp-title">Undergraduate Research Opportunities Program</h3>
+              <p class="exp-company">Student Researcher · HKUST</p>
+            </div>
+            <div class="exp-date">May 2024 - Aug 2024</div>
+            <ul class="exp-body exp-points">
+              <li>Raised image segmentation accuracy by 12% by comparing ResNet-50 and EfficientNet with custom augmentation and hyperparameter tuning.</li>
+              <li>Researched a vision pipeline that estimates food volume from photos, then computes macros and dietary recommendations.</li>
+            </ul>
+          </article>
+
+          <article class="exp-item reveal">
+            <div class="exp-badge ta" aria-hidden="true">TA</div>
+            <div>
+              <h3 class="exp-title">CSE Mentor &amp; Teaching Assistant</h3>
+              <p class="exp-company">HKUST Department of Computer Science and Engineering</p>
+            </div>
+            <div class="exp-date">Ongoing</div>
+            <ul class="exp-body exp-points">
+              <li>TA for Software Engineering, co-designing the curriculum for a new course launching in Spring 2027.</li>
+              <li>Mentored five CSE undergraduates on academic pathways.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ask">
+      <div class="container-narrow">
+        <h2 class="section-title purple reveal">Ask My Résumé</h2>
+        <p class="section-intro reveal">
+          A small search engine that runs in your browser. Your question is tokenized and ranked
+          against my CV with <abbr title="Okapi Best Matching 25, a classic ranking function">BM25</abbr>,
+          the same scoring I studied in Information Retrieval at Helsinki. No API and no LLM, just math.
+        </p>
+
+        <div class="ask reveal">
+          <form class="ask-form" id="ask-form" role="search">
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <label for="ask-input" class="sr-only">Ask a question about Zohair</label>
+            <input id="ask-input" type="search" autocomplete="off" placeholder="e.g. What have you built with RAG?" />
+            <kbd class="ask-kbd" aria-hidden="true">/</kbd>
+          </form>
+          <div class="ask-suggestions" id="ask-suggestions" aria-label="Example questions"></div>
+          <div class="ask-meta" id="ask-meta" aria-live="polite"></div>
+          <ol class="ask-results" id="ask-results"></ol>
+          <details class="ask-explain" id="ask-explain" hidden>
+            <summary>How the ranking works</summary>
+            <div class="ask-explain-body">
+              <p>
+                Each passage <em>D</em> gets a score for each query term <em>q</em>:
+                <code>IDF(q) · f(q,D)·(k₁+1) / (f(q,D) + k₁·(1 − b + b·|D|/avgdl))</code>,
+                with <code>k₁ = 1.2</code> and <code>b = 0.75</code>. Rare words count for more (higher IDF),
+                and longer passages are normalized so they don't win just by being long.
+              </p>
+              <div class="ask-terms" id="ask-terms"></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -145,7 +350,7 @@
         <div class="life-grid">
           <article class="life-card reveal" data-carousel>
             <div class="life-slides">
-              <img class="life-slide is-active" src="./images/hobbies/squash.jpg" alt="HKUST Squash Team at University of Macao" />
+              <img class="life-slide is-active" src="./images/hobbies/squash.jpg" alt="HKUST Squash Team at University of Macao" loading="lazy" />
             </div>
             <div class="life-veil" aria-hidden="true"></div>
             <div class="life-overlay">
@@ -159,7 +364,7 @@
 
           <article class="life-card reveal" data-carousel>
             <div class="life-slides">
-              <img class="life-slide is-active" src="./images/hobbies/cricket.jpg" alt="HKUST Cricket Team champions 2023-2024" />
+              <img class="life-slide is-active" src="./images/hobbies/cricket.jpg" alt="HKUST Cricket Team champions 2023-2024" loading="lazy" />
             </div>
             <div class="life-veil" aria-hidden="true"></div>
             <div class="life-overlay">
@@ -173,8 +378,8 @@
 
           <article class="life-card reveal" data-carousel>
             <div class="life-slides">
-              <img class="life-slide is-active" src="./images/hobbies/hike1.jpg" alt="Hiking on Peng Chau Island" />
-              <img class="life-slide" src="./images/hobbies/hike2.jpg" alt="Waterfall along Little Hawaii Trail" />
+              <img class="life-slide is-active" src="./images/hobbies/hike1.jpg" alt="Hiking on Peng Chau Island" loading="lazy" />
+              <img class="life-slide" src="./images/hobbies/hike2.jpg" alt="Waterfall along Little Hawaii Trail" loading="lazy" />
             </div>
             <button class="life-nav life-nav-prev" type="button" aria-label="Previous photo">
               <i class="fas fa-chevron-left" aria-hidden="true"></i>
@@ -195,7 +400,7 @@
 
           <article class="life-card reveal" data-carousel>
             <div class="life-slides">
-              <img class="life-slide is-active" src="./images/hobbies/cycling.jpg" alt="Cycling near Sha Tin" />
+              <img class="life-slide is-active" src="./images/hobbies/cycling.jpg" alt="Cycling near Sha Tin" loading="lazy" />
             </div>
             <div class="life-veil" aria-hidden="true"></div>
             <div class="life-overlay">
@@ -209,9 +414,9 @@
 
           <article class="life-card reveal" data-carousel>
             <div class="life-slides">
-              <img class="life-slide is-active" src="./images/hobbies/food1.jpg" alt="Stuffed flatbread with meat filling" />
-              <img class="life-slide" src="./images/hobbies/food2.jpg" alt="Creamy pasta with meat and vegetables" />
-              <img class="life-slide" src="./images/hobbies/food3.jpg" alt="Grilled cheese sandwiches with tomatoes" />
+              <img class="life-slide is-active" src="./images/hobbies/food1.jpg" alt="Stuffed flatbread with meat filling" loading="lazy" />
+              <img class="life-slide" src="./images/hobbies/food2.jpg" alt="Creamy pasta with meat and vegetables" loading="lazy" />
+              <img class="life-slide" src="./images/hobbies/food3.jpg" alt="Grilled cheese sandwiches with tomatoes" loading="lazy" />
             </div>
             <button class="life-nav life-nav-prev" type="button" aria-label="Previous photo">
               <i class="fas fa-chevron-left" aria-hidden="true"></i>
@@ -257,7 +462,7 @@
           </a>
         </li>
         <li>
-          <a href="tel:+85266824506" aria-label="Phone">
+          <a href="tel:+85290433194" aria-label="Phone">
             <i class="fas fa-phone"></i>
           </a>
         </li>
@@ -266,6 +471,7 @@
     </div>
   </footer>
 
+  <script src="./ask.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
